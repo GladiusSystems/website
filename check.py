@@ -3,8 +3,8 @@ from urllib.parse import urljoin, urlsplit, unquote
 import hashlib, re, subprocess, sys, zipfile
 import html5lib, tinycss2
 
-pages = {'index.html': 'en', 'project/ru/index.html': 'ru'}
-allowed = set(pages) | {'favicon.ico', 'favicon.svg', 'favicon-gladius-5ac5cb76.svg',
+pages = {'blog/idea/index.html': 'ru', 'index.html': 'en', 'project/ru/index.html': 'ru'}
+allowed = set(pages) | {'site.css', 'project.css', 'paper.css', 'sitemap.xml', 'robots.txt', 'lettering.svg', 'favicon.ico', 'favicon.svg', 'favicon-gladius-5ac5cb76.svg',
                         'heading.svg', 'opensource.css'}
 base = 'https://gladius.systems/'
 def require(ok, issue):
@@ -38,7 +38,7 @@ def check(files):
             continue
         doc = html5lib.HTMLParser(strict=True, namespaceHTMLElements=False).parse(s)
         require(doc.get('lang') == pages[name] and doc.findtext('head/title'), name)
-        require({e.get('hreflang'): e.get('href') for e in doc.iter('link') if e.get('hreflang')}
+        require(name == 'blog/idea/index.html' or {e.get('hreflang'): e.get('href') for e in doc.iter('link') if e.get('hreflang')}
                 == {'en':base,'ru':base+'project/ru/','x-default':base}, name)
         ids[name] = set()
         for e in doc.iter():
