@@ -1,44 +1,41 @@
 # gladius.systems
 
-Static EN and RU pages and five assets. Only public/ enters the ZIP.
-The existing blog, paper.css, robots, sitemap and other routes remain separately served.
-Never replace the shared document root. The baseline is the local cae-158 candidate pair
-and preview assets compared against public HTTPS with CDN email markup excluded.
+The complete static origin lives in public/. The release ZIP contains exactly 14 files,
+including /blog/idea/, robots, sitemap, older styles and artwork. Redirects and 410
+responses remain in the existing web server configuration, outside this repository.
 
-## Checks
+## Validation
 Use Python 3.12 and Node on Linux. Run `python -m pip install -r requirements.txt`,
 `python check.py`, then `python ops/test_release.py website-local.zip`.
-The last command uses temporary symlinks and a simulated failing probe. No production access.
-New files require explicit review in both allowlists. PR runs have read-only checkout,
-no deployment environment and no uploaded deployment artifact.
+The staging test serves all files on loopback, injects a failure after a content change
+and verifies automatic and manual rollback. New assets require both allowlists to change.
+For a new installation, supply root-owned site-root and releases-root links next to the script.
+The server command is separately installed and owned by root. Changes to it require
+a new staging run and a controlled operator update.
 
-## Before enabling CD
-Keep WEBSITE_PRODUCTION unset. Require reviewed PRs to main with validate passing,
-protect workflow changes, disable fork write tokens and fork secrets.
-Only a push matching the merge SHA of a merged PR into main can reach publish.
-Use merge commits or squash. Re-run all jobs together to regenerate the artifact.
-Use a protected website-production environment limited to main with required reviewers.
-If protections are unavailable, leave production disabled.
+## Release
+Use a PR to main and wait for validate. Only a merged PR whose merge SHA matches the
+current main commit can publish. PR jobs have read-only checkout and no production secrets.
+The website-production environment allows branch main only. WEBSITE_KEY, WEBSITE_KNOWN_HOSTS and WEBSITE_HOST are environment secrets.
+The repository switch WEBSITE_PRODUCTION must equal enabled. Re-run all jobs
+together to regenerate the artifact for the new attempt.
 
-With separate server authorization, first snapshot the origin files and routing, test
-restore and verify a staging host using a separate account, key and test URL.
-Install ops/release.py outside the writable directory, owned by root. Restrict a dedicated
-website-deploy key via authorized_keys using
-`restrict,command="/usr/bin/python3 -I "$OPERATOR_SCRIPT""`.
-No sudo, interactive login, forwarding or access to other services.
-Give the account write access only to the private release directory. Use umask 022.
-Seed releases/<40-hex-baseline> with verified origin copies of the seven files.
-Set current to a relative symlink releases/<40-hex-baseline>. Serve only the seven exact
-paths through current. Keep other routes intact. Test CDN caching, HTTPS, login restrictions,
-failed probes and manual rollback in staging before any production cutover.
-Use environment secrets WEBSITE_KEY and WEBSITE_KNOWN_HOSTS (independently verified host key),
-environment variable WEBSITE_HOST and finally repository variable WEBSITE_PRODUCTION=enabled
-only after explicit authorization. No secret belongs in Git.
+The restricted website-deploy SSH key only accepts publish and rollback. No sudo,
+Docker access, forwarding or interactive login. Version directories are under
+the private release directory/releases. The static container has a read-only bind mount.
+Assets are replaced individually by atomic rename on the same filesystem, HTML last.
+Identical bytes are skipped. The entire directory is not swapped in one operation.
+Drift from the previous release blocks deployment. HTTPS probes compare all paths
+with CDN email markup normalized. Failed probes restore the previous files.
+An interrupted process or host failure may require manual rollback.
 
-## Rollback
-Disable WEBSITE_PRODUCTION and stop pending deployments. Failed HTTPS comparison automatically
-restores the previous symlink. Read previous from the deployment log. With the dedicated
-identity and pinned host key, run `ssh website-deploy@HOST "rollback PREVIOUS_40_HEX_SHA"`.
-Check / and /project/ru/ and five assets over public HTTPS, plus the unchanged /blog/idea/.
-If the origin has not been onboarded, this command is inapplicable. Restore only through
-the existing operator's origin backup. Never deploy a CDN response as origin HTML.
+## Operator rollback
+Disable WEBSITE_PRODUCTION and stop pending releases. Find the previous successful 40-character SHA in the deployment history. On the VPS using the authorized operator account, run
+
+    runuser -u website-deploy -- env SSH_ORIGINAL_COMMAND="rollback PREVIOUS_SHA" /usr/bin/python3 -I "$OPERATOR_SCRIPT"
+
+Use the actual SHA in place of PREVIOUS_SHA. The command checks public HTTPS.
+Also verify /, /project/ru/, /blog/idea/, /ru/ redirect and /manifesto/ gone.
+The initial baseline is 14448cc2e273e08b9a598068131b6c3a42f04adf (ZIP digest prefix).
+A separate operator backup with SHA256SUMS is stored outside the web root.
+Do not restore CDN-modified HTML or replace the mounted directory.
