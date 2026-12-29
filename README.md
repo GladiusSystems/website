@@ -1,5 +1,11 @@
 # gladius.systems
 
+## License and contributions
+
+[MIT](LICENSE) covers code and technical documentation. All rights to site copy,
+translations, articles, graphics, icons, logos and branding are reserved.
+See [contribution guidelines](CONTRIBUTING.md) for translations and design.
+
 The complete static origin lives in public/. The release ZIP contains exactly 14 files,
 including /blog/idea/, robots, sitemap, older styles and artwork. Redirects and 410
 responses remain in the existing web server configuration, outside this repository.
