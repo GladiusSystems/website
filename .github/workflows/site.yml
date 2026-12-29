@@ -48,7 +48,7 @@ jobs:
           fi
   publish:
     needs: [validate, merged]
-    if: needs.merged.outputs.accepted == 'true' && vars.WEBSITE_PRODUCTION == 'enabled'
+    if: github.repository == 'GladiusSystems/website' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.ref_protected && needs.merged.outputs.accepted == 'true' && vars.WEBSITE_PRODUCTION == 'enabled'
     environment: website-production
     concurrency:
       group: website-production
@@ -70,6 +70,7 @@ jobs:
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
           zip="website-$GITHUB_SHA.zip"
           sha256sum -c "$zip.sha256"
+          test -s "$zip"
           [[ "$HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]+$ ]]
           umask 077
           keydir=$(mktemp -d)

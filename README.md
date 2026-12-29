@@ -1,5 +1,8 @@
 # gladius.systems
 
+Official sources for [gladius.systems](https://gladius.systems/).
+Submit changes through [pull requests](https://github.com/GladiusSystems/website/pulls).
+
 ## License and contributions
 
 [MIT](LICENSE) covers code and technical documentation. All rights to site copy,
@@ -20,7 +23,7 @@ The server command is separately installed and owned by root. Changes to it requ
 a new staging run and a controlled operator update.
 
 ## Release
-Use a PR to main and wait for validate. Only a merged PR whose merge SHA matches the
+Use a PR to protected main and wait for validate. The release job is restricted to GladiusSystems/website. Only a merged PR whose merge SHA matches the
 current main commit can publish. PR jobs have read-only checkout and no production secrets.
 The website-production environment allows branch main only. WEBSITE_KEY, WEBSITE_KNOWN_HOSTS and WEBSITE_HOST are environment secrets.
 The repository switch WEBSITE_PRODUCTION must equal enabled. Re-run all jobs
