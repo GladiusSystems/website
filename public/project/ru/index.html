@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gladius | Проект инженерного программного обеспечения</title>
+  <meta name="description" content="Gladius — проект инженерного сообщества по созданию свободного ПО: CAD, CAM, PLM и PDM с единой моделью данных.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://gladius.systems/project/ru/">
+  <link rel="alternate" hreflang="en" href="https://gladius.systems/">
+  <link rel="alternate" hreflang="ru" href="https://gladius.systems/project/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://gladius.systems/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gladius | Проект инженерного программного обеспечения">
+  <meta property="og:description" content="Gladius — проект инженерного сообщества по созданию свободного ПО: CAD, CAM, PLM и PDM с единой моделью данных.">
+  <meta property="og:url" content="https://gladius.systems/project/ru/">
+  <meta property="og:site_name" content="Gladius">
+  <link rel="icon" href="/favicon-gladius-5ac5cb76.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/opensource.css?v=1">
+</head>
+<body>
+<a class="skip" href="#about">Перейти к содержимому</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/project/ru/">GLADIUS<span>.SYSTEMS</span></a>
+    <nav aria-label="Основная навигация" class="primary"><a href="#about">О проекте</a><a href="#development">Разработка</a><a href="#contribute">Участие</a><a href="https://github.com/GladiusSystems">GitHub</a></nav>
+    <nav class="languages" aria-label="Язык"><a href="/" hreflang="en" lang="en">EN</a><a href="/project/ru/" hreflang="ru" lang="ru" aria-current="page">RU</a></nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <div class="content">
+    <section class="about" id="about">
+      <div class="identity">
+        <h1><img src="/heading.svg?v=1" width="295" height="92" alt="Gladius"></h1>
+        <p class="subtitle">Инженерное ПО для всего жизненного цикла изделия</p>
+      </div>
+      <h2>Проект инженеров для инженеров</h2>
+      <p class="intro">Gladius — проект инженерного сообщества. Мы разрабатываем самостоятельные приложения CAD, CAM, PLM и PDM, которые работают с общей структурой изделия и его ревизиями. Наша цель — свободное ПО с открытым исходным кодом, которое можно использовать, изучать и развивать.</p>
+      <p>Изменение в конструкции должно прослеживаться от проектирования до производства. Сегодня приходится тратить время на перенос файлов, восстановление связей и согласование версий. Мы хотим, чтобы данные и связи между приложениями были частью системы, а не отдельной задачей интеграции.</p>
+    </section>
+    <section class="development" id="development">
+      <h2>Разработка</h2>
+      <p>Приложения должны развиваться независимо и использовать общие контракты данных, ревизий и геометрии. Это направления разработки, а не перечень готовых функций.</p>
+      <table>
+        <thead><tr><th scope="col">Проект</th><th scope="col">Назначение</th><th scope="col">Текущий этап</th></tr></thead>
+        <tbody><tr><th scope="row">Workspace</th><td>GWS: рабочая среда инженера, навигация и оболочка приложений.</td><td class="stage"><span class="marker solid" aria-hidden="true"></span>В разработке</td></tr><tr><th scope="row">PLM / PDM</th><td>Структуры изделий, ревизии, связи, права доступа и жизненные циклы. Планируем добавить историю версий на всех уровнях изделия, создание, сравнение и слияние веток.</td><td class="stage"><span class="marker solid" aria-hidden="true"></span>В разработке</td></tr><tr><th scope="row">CAD</th><td>Проектирование, параметрическое моделирование и редактирование с ревизиями.</td><td class="stage"><span class="marker solid" aria-hidden="true"></span>Есть прототип</td></tr><tr><th scope="row">View</th><td>Самостоятельный визуализатор инженерных моделей.</td><td class="stage"><span class="marker solid" aria-hidden="true"></span>Есть прототип</td></tr><tr><th scope="row">CAM</th><td>Технологические процессы, операции, оснастка, оборудование и симуляция.</td><td class="stage"><span class="marker outline" aria-hidden="true"></span>В планах</td></tr><tr><th scope="row">CAE</th><td>Инженерный анализ и моделирование поведения изделий.</td><td class="stage"><span class="marker outline" aria-hidden="true"></span>В планах</td></tr><tr><th scope="row">Core</th><td>Геометрическое ядро для построения и изменения моделей.</td><td class="stage"><span class="marker outline" aria-hidden="true"></span>Проектирование</td></tr><tr><th scope="row">Architecture</th><td>Границы компонентов, совместимость, сборка и правила участия.</td><td class="stage"><span class="marker outline" aria-hidden="true"></span>Проектирование</td></tr></tbody>
+      </table>
+    </section>
+    <section class="contributions" id="contribute">
+      <h2>Как помочь Gladius</h2>
+      <p>Нам нужны инженеры, разработчики, тестировщики, технические авторы и переводчики. Чтобы помочь проекту, не обязательно быть программистом.</p>
+      <ul class="contribution-list"><li><h3>Инженерная практика</h3><p>Опишите рабочий процесс, который сложно реализовать сегодня: проблему, условия и способ проверить решение.</p></li><li><h3>Разработка</h3><p>Предложите спецификацию, критерии приёмки, контракт данных или архитектурное решение. Помогите реализовать и проверить согласованное поведение.</p></li><li><h3>Качество и документация</h3><p>Подготовьте воспроизводимые тесты, объясните работу приложения, проверьте удобство интерфейса или помогите с переводами.</p></li></ul>
+      <h3>Как организуем вклад в проект</h3>
+      <p class="workflow">Проблема или требование → спецификация → реализация → независимое ревью и тесты.</p>
+      <p>У каждого изменения должна быть понятная цель и возможность проверить результат. Это касается и кода, созданного с помощью ИИ. После открытия репозиториев для работы будут доступны issues и pull requests. Пока предложения можно обсудить напрямую.</p>
+      <a class="button" href="mailto:contact@gladius.systems?subject=Gladius%20contribution">Написать проекту</a>
+    </section>
+  </div>
+  <aside class="sidebar">
+    <section class="status" aria-label="Состояние проекта">
+      <h2>Состояние проекта</h2>
+      <div class="pre"><span class="status-dot" aria-hidden="true"></span>До первого релиза</div>
+      <dl><div><dt>Исходный код</dt><dd>Репозитории пока закрыты: идёт подготовка.</dd></div><div><dt>Workspace</dt><dd><a href="https://workspace.gladius.systems/">Войти в Gladius Workspace</a></dd></div><div><dt>Публичный релиз</dt><dd>Пока не выпущен. Дата не объявлена.</dd></div></dl>
+    </section>
+    <section class="resources">
+      <h2>Ресурсы проекта</h2>
+      <ul>
+        <li><a href="https://github.com/GladiusSystems">GitHub / GladiusSystems ↗</a><p>Организация проекта на GitHub (репозитории пока закрыты).</p></li>
+        <li><a href="#contribute">Участие →</a></li>
+      </ul>
+    </section>
+    <section id="contact">
+      <h2>Связаться с проектом</h2>
+      <p>Расскажите, чем вы занимаетесь и что хотели бы улучшить. Мы открыты к участию специалистов из разных областей и стран.</p>
+      <a href="mailto:contact@gladius.systems">contact@gladius.systems</a>
+    </section>
+  </aside>
+</main>
+<footer><div class="wrap footer-inner"><span>Gladius · Независимый инженерный проект</span><span>До первого релиза · репозитории пока закрыты</span></div></footer>
+</body>
+</html>

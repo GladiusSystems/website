@@ -1,0 +1,7 @@
+.deps/
+__pycache__/
+*.zip
+*.sha256
+.env*
+*.key
+*.pem
