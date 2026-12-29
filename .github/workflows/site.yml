@@ -19,6 +19,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install --only-binary=":all:" -r requirements.txt
       - run: python check.py "$GITHUB_SHA"
+      - run: python ops/test_release.py website-$GITHUB_SHA.zip
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push'
         with:
@@ -26,3 +27,57 @@ jobs:
           path: website-*.zip*
           if-no-files-found: error
           retention-days: 30
+  merged:
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      accepted: ${{ steps.check.outputs.accepted }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" > prs.json
+          if jq -e --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" 'any(.[]; .merged_at != null and .base.ref=="main" and .base.repo.full_name==$repo and .merge_commit_sha==$sha)' prs.json; then
+            echo "accepted=true" >> "$GITHUB_OUTPUT"
+          fi
+  publish:
+    needs: [validate, merged]
+    if: needs.merged.outputs.accepted == 'true' && vars.WEBSITE_PRODUCTION == 'enabled'
+    environment: website-production
+    concurrency:
+      group: website-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: website-${{ github.sha }}-${{ github.run_attempt }}
+      - name: Deploy only the current main revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEY: ${{ secrets.WEBSITE_KEY }}
+          HOST: ${{ secrets.WEBSITE_HOST }}
+          KNOWN: ${{ secrets.WEBSITE_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          zip="website-$GITHUB_SHA.zip"
+          sha256sum -c "$zip.sha256"
+          [[ "$HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]+$ ]]
+          umask 077
+          keydir=$(mktemp -d)
+          trap 'rm -f "$keydir/key" "$keydir/hosts"' EXIT
+          printf '%s\n' "$KEY" > "$keydir/key"
+          printf '%s\n' "$KNOWN" > "$keydir/hosts"
+          test -n "$HOST" && test -n "$KNOWN" && test -n "$KEY" || exit 1
+          if ! ssh -o ConnectTimeout=20 -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$keydir/hosts" -i "$keydir/key" "website-deploy@$HOST" "publish $GITHUB_SHA $(sha256sum "$zip" | cut -d' ' -f1)" < "$zip" >/dev/null 2>&1; then
+            echo "Website deployment failed. Check the restricted operator logs."
+            exit 1
+          fi
